@@ -15,4 +15,3 @@ class NetworkError(ConnectorError):
 
 class DataError(ConnectorError):
     """Respuesta inesperada o datos inválidos."""
-\n

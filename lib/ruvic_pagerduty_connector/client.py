@@ -83,4 +83,3 @@ class Client:
         if schedule_ids:
             params["schedule_ids[]"] = schedule_ids
         return self._request("GET", "/oncalls", params=params)
-\n

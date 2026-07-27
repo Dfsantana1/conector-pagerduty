@@ -41,4 +41,3 @@ if __name__ == "__main__":
     ok, message = test_connection()
     print(f"{'OK' if ok else 'FALLO'}: {message}")
     raise SystemExit(0 if ok else 1)
-\n

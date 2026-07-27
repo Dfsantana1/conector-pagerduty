@@ -15,4 +15,3 @@ def setup_logging(name: str = __name__, level: int = logging.INFO) -> logging.Lo
         logger.addHandler(handler)
     logger.setLevel(level)
     return logger
-\n

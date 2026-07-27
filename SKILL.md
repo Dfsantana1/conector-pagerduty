@@ -91,4 +91,3 @@ except DataError as e:
 2. Nunca imprimas secretos (tokens, JSON de SA, client secrets) en logs ni en la salida.
 3. Usa límites razonables en listados/búsquedas.
 4. Menciona en el comando las variables `RUVIC_PAGERDUTY_*` si el sandbox las inyecta por mención.
-\n

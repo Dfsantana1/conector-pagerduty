@@ -40,4 +40,3 @@ def load_config() -> Config:
         from_email=_require("RUVIC_PAGERDUTY_FROM_EMAIL"),
         api_base=(os.environ.get("RUVIC_PAGERDUTY_API_BASE", "https://api.pagerduty.com").strip() or "https://api.pagerduty.com"),
     )
-\n

@@ -44,4 +44,3 @@ python test_connection.py
 
 - `library.install` en `manifest.json` usa `YOUR_ORG` hasta publicar el repo.
 - Algunos endpoints Fortinet varían por versión de firmware; valida en tu release.
-\n
