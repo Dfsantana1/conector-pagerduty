@@ -1,0 +1,65 @@
+{
+  "id": "pagerduty",
+  "name": "PagerDuty",
+  "name_en": "PagerDuty",
+  "version": "1.0.0",
+  "description": "Gestión de incidentes y alertas on-call: crear, reconocer, resolver y consultar on-call",
+  "description_en": "PagerDuty incidents and on-call: create, acknowledge, resolve, and query on-call",
+  "icon": "icon.svg",
+  "category": "itsm",
+  "category_en": "ITSM / Ticketing",
+  "keywords": [
+    "pagerduty",
+    "incident",
+    "on-call",
+    "alerta",
+    "itsm"
+  ],
+  "library": {
+    "package": "ruvic-pagerduty-connector",
+    "install": "pip install git+https://github.com/YOUR_ORG/conector-pagerduty.git#subdirectory=lib",
+    "import_name": "ruvic_pagerduty_connector"
+  },
+  "auth_modes": [
+    {
+      "id": "api_token",
+      "label": "API token / REST key",
+      "fields": [
+        {
+          "key": "api_token",
+          "label": "API Token",
+          "type": "password",
+          "required": true,
+          "secret": true,
+          "help_text": "User token o API key con permisos de incidentes / on-call."
+        },
+        {
+          "key": "from_email",
+          "label": "From email (header)",
+          "type": "text",
+          "required": true,
+          "help_text": "Email del usuario PagerDuty que actúa (header From requerido por la API REST)."
+        },
+        {
+          "key": "api_base",
+          "label": "API base URL",
+          "type": "text",
+          "required": false,
+          "default": "https://api.pagerduty.com"
+        }
+      ]
+    }
+  ],
+  "env_prefix": "RUVIC_PAGERDUTY_",
+  "operations": [
+    "incident.create",
+    "incident.acknowledge",
+    "incident.resolve",
+    "oncall.get"
+  ],
+  "test_connection": true,
+  "docs": {
+    "skill": "SKILL.md",
+    "permissions_note": "Conector scaffold CON-080. Ajusta roles/scopes al mínimo privilegio antes de producción."
+  }
+}
