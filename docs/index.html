@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conector PagerDuty — Guía de configuración | Ruvic</title>
+  <link rel="stylesheet" href="assets/ruvic.css">
+</head>
+<body>
+
+<header class="ruvic-header">
+  <div class="ruvic-header-inner">
+    <p class="ruvic-wordmark">Ruvic</p>
+    <h1 data-i18n="header_h1">Conector PagerDuty — Guía de configuración</h1>
+    <p class="subtitle" data-i18n="header_subtitle">Conecta PagerDuty a Ruvic Engine para incidentes y on-call.</p>
+    <div class="meta">
+      <span class="ruvic-badge">PagerDuty</span>
+      <span class="ruvic-badge" data-i18n="header_badge_category">ITSM / Ticketing</span>
+      <span class="ruvic-badge">v1.0.0</span>
+    </div>
+  </div>
+</header>
+
+<main class="ruvic-container">
+  <p class="guide-updated">{{ULTIMA_ACTUALIZACION}}</p>
+
+  <nav class="ruvic-toc" aria-label="Índice">
+    <h2 data-i18n="toc_heading">Contenido</h2>
+    <ol>
+      <li><a href="#que-es" data-i18n="toc_que_es">¿Qué es y para qué sirve?</a></li>
+      <li><a href="#prerrequisitos" data-i18n="toc_prerrequisitos">Prerrequisitos</a></li>
+      <li><a href="#configuracion-fabricante" data-i18n="toc_config_fabricante">Configuración en el fabricante (paso a paso)</a></li>
+      <li><a href="#permisos" data-i18n="toc_permisos">Permisos requeridos</a></li>
+      <li><a href="#configuracion-ruvic" data-i18n="toc_config_ruvic">Configuración en Ruvic</a></li>
+      <li><a href="#verificacion" data-i18n="toc_verificacion">Verificación</a></li>
+      <li><a href="#solucion-problemas" data-i18n="toc_solucion_problemas">Solución de problemas</a></li>
+      <li><a href="#faq-seguridad" data-i18n="toc_faq_seguridad">Preguntas frecuentes y notas de seguridad</a></li>
+    </ol>
+  </nav>
+
+  <section>
+    <h2 id="que-es" data-i18n="s1_h2">1. ¿Qué es y para qué sirve?</h2>
+    <p data-i18n="s1_intro">El conector PagerDuty permite crear, reconocer y resolver incidentes, y consultar escalaciones on-call.</p>
+    <ul>
+      <li data-i18n="s1_ejemplo1">“Crea un incidente de severidad high.”</li>
+      <li data-i18n="s1_ejemplo2">“Reconoce el incidente PXXXX.”</li>
+      <li data-i18n="s1_ejemplo3">“¿Quién está on-call ahora?”</li>
+    </ul>
+    <p data-i18n="s1_operaciones_soportadas">Operaciones soportadas:</p>
+    <table>
+      <thead>
+        <tr>
+          <th data-i18n="s1_tabla_th_operacion">Operación</th>
+          <th data-i18n="s1_tabla_th_que_hace">Qué hace</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>incident.create</code></td>
+          <td data-i18n="s1_tabla_fila1_desc">Crea un incidente</td>
+        </tr>
+        <tr>
+          <td><code>incident.acknowledge</code></td>
+          <td data-i18n="s1_tabla_fila2_desc">Reconoce un incidente</td>
+        </tr>
+        <tr>
+          <td><code>incident.resolve</code></td>
+          <td data-i18n="s1_tabla_fila3_desc">Resuelve un incidente</td>
+        </tr>
+        <tr>
+          <td><code>oncall.get</code></td>
+          <td data-i18n="s1_tabla_fila4_desc">Consulta quién está on-call</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="callout callout-info">
+      <span class="callout-title" data-i18n="s1_callout_titulo">Importante</span>
+      <span data-i18n="s1_callout_texto">La API REST exige header <code>From</code> con el email del usuario que actúa.</span>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="prerrequisitos" data-i18n="s2_h2">2. Prerrequisitos</h2>
+    <ul>
+      <li data-i18n="s2_li1">Cuenta PagerDuty</li>
+      <li data-i18n="s2_li2">Permiso para crear API tokens</li>
+      <li data-i18n="s2_li3">Email de usuario válido</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="configuracion-fabricante" data-i18n="s3_h2">3. Configuración en el fabricante (paso a paso)</h2>
+    <div class="callout callout-info">
+      <span class="callout-title" data-i18n="s3_callout_info_titulo">Antes de empezar</span>
+      <span data-i18n="s3_callout_info_texto">User API Token con scopes de incidents y oncalls.</span>
+    </div>
+    <ol class="ruvic-steps">
+      <li>
+        <strong data-i18n="s3_paso1_titulo">Paso 1</strong>
+        <p data-i18n="s3_paso1_texto">…</p>
+        <div class="screenshot-placeholder" data-i18n="s3_paso1_captura">[ Captura paso 1 — reemplazar por assets/img/paso-1.png ]</div>
+      </li>
+      <li>
+        <strong data-i18n="s3_paso2_titulo">Paso 2</strong>
+        <p data-i18n="s3_paso2_texto">…</p>
+        <div class="screenshot-placeholder" data-i18n="s3_paso2_captura">[ Captura paso 2 — reemplazar por assets/img/paso-2.png ]</div>
+      </li>
+      <li>
+        <strong data-i18n="s3_paso3_titulo">Paso 3</strong>
+        <p data-i18n="s3_paso3_texto">…</p>
+        <div class="screenshot-placeholder" data-i18n="s3_paso3_captura">[ Captura paso 3 — reemplazar por assets/img/paso-3.png ]</div>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2 id="permisos" data-i18n="s4_h2">4. Permisos requeridos</h2>
+    <p data-i18n="s4_intro">El token debe poder:</p>
+    <table>
+      <thead>
+        <tr>
+          <th data-i18n="s4_tabla_th_scope">Permiso / rol / scope</th>
+          <th data-i18n="s4_tabla_th_uso">Para qué lo usa el conector</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>incidents (read/write)</code></td>
+          <td data-i18n="s4_fila1_desc">Crear/ack/resolve</td>
+        </tr>
+        <tr>
+          <td><code>oncalls (read)</code></td>
+          <td data-i18n="s4_fila2_desc">Consultar on-call</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2 id="configuracion-ruvic" data-i18n="s5_h2">5. Configuración en Ruvic</h2>
+    <p data-i18n="s5_intro">…</p>
+    <table>
+      <thead>
+        <tr>
+          <th data-i18n="s5_tabla_th_campo">Campo del formulario</th>
+          <th data-i18n="s5_tabla_th_valor">Valor</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>API Token</strong><br><code>api_token</code></td>
+          <td data-i18n="s5_campo1_valor">User/API token (secreto)</td>
+        </tr>
+        <tr>
+          <td><strong>From email</strong><br><code>from_email</code></td>
+          <td data-i18n="s5_campo2_valor">Email del usuario que actúa</td>
+        </tr>
+        <tr>
+          <td><strong>API base</strong><br><code>api_base</code></td>
+          <td data-i18n="s5_campo3_valor">Opcional; https://api.pagerduty.com</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><span data-i18n="s5_guarda_texto">Guarda y pulsa</span> <strong data-i18n="s5_boton_probar">Probar conexión</strong>.</p>
+  </section>
+
+  <section>
+    <h2 id="verificacion" data-i18n="s6_h2">6. Verificación</h2>
+    <ol class="ruvic-steps">
+      <li>
+        <strong data-i18n="s6_paso1_titulo">Prueba de conexión exitosa.</strong>
+        <p data-i18n="s6_paso1_texto">Probar conexión llama a GET /users/me (o abilities) con el token.</p>
+      </li>
+      <li>
+        <strong data-i18n="s6_paso2_titulo">Prueba mínima con el agente.</strong>
+        <p data-i18n="s6_paso2_texto1">Abre una conversación nueva y pide:</p>
+        <blockquote data-i18n="s6_paso2_cita">"¿Quién está on-call en PagerDuty ahora?"</blockquote>
+        <p data-i18n="s6_paso2_texto2">Confirma el resultado en la consola del fabricante.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2 id="solucion-problemas" data-i18n="s7_h2">7. Solución de problemas</h2>
+    <table>
+      <thead>
+        <tr>
+          <th data-i18n="s7_tabla_th_sintoma">Mensaje / síntoma</th>
+          <th data-i18n="s7_tabla_th_causa">Causa probable y solución</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-i18n="s7_fila1_sintoma">401 Unauthorized</td>
+          <td data-i18n="s7_fila1_causa">Token inválido o revocado.</td>
+        </tr>
+        <tr>
+          <td data-i18n="s7_fila2_sintoma">403 Forbidden</td>
+          <td data-i18n="s7_fila2_causa">Token sin permisos de incidents/oncalls.</td>
+        </tr>
+        <tr>
+          <td data-i18n="s7_fila3_sintoma">400 Missing From</td>
+          <td data-i18n="s7_fila3_causa">from_email vacío o incorrecto.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2 id="faq-seguridad" data-i18n="s8_h2">8. Preguntas frecuentes y notas de seguridad</h2>
+    <h3 data-i18n="s8_pregunta1_titulo">¿Dónde se guardan las credenciales?</h3>
+    <p data-i18n="s8_pregunta1_texto">…</p>
+    <h3 data-i18n="s8_pregunta2_titulo">Rotación de credenciales</h3>
+    <p data-i18n="s8_pregunta2_texto">…</p>
+    <h3 data-i18n="s8_pregunta3_titulo">¿Qué hago si un secreto se compromete?</h3>
+    <ol>
+      <li data-i18n="s8_pregunta3_paso1">…</li>
+      <li data-i18n="s8_pregunta3_paso2">…</li>
+      <li data-i18n="s8_pregunta3_paso3">…</li>
+    </ol>
+    <div class="callout callout-warning">
+      <span class="callout-title" data-i18n="s8_callout_titulo">Buenas prácticas</span>
+      <span data-i18n="s8_callout_texto">…</span>
+    </div>
+  </section>
+</main>
+
+<footer class="ruvic-footer">
+  <div class="tagline">Opera, factura, escala — aunque tu equipo no esté</div>
+  <div>Ruvic Engine · @ruvic_ai</div>
+</footer>
+
+<script>
+  window.I18N = window.I18N || {};
+  window.I18N['pagerduty'] = {
+    es: {
+      "header_h1": "Conector PagerDuty — Guía de configuración",
+      "header_subtitle": "Conecta PagerDuty a Ruvic Engine para incidentes y on-call.",
+      "header_badge_category": "ITSM / Ticketing",
+      "toc_heading": "Contenido",
+      "toc_que_es": "¿Qué es y para qué sirve?",
+      "toc_prerrequisitos": "Prerrequisitos",
+      "toc_config_fabricante": "Configuración en el fabricante (paso a paso)",
+      "toc_permisos": "Permisos requeridos",
+      "toc_config_ruvic": "Configuración en Ruvic",
+      "toc_verificacion": "Verificación",
+      "toc_solucion_problemas": "Solución de problemas",
+      "toc_faq_seguridad": "Preguntas frecuentes y notas de seguridad",
+      "s1_h2": "1. ¿Qué es y para qué sirve?",
+      "s1_intro": "El conector PagerDuty permite crear, reconocer y resolver incidentes, y consultar escalaciones on-call.",
+      "s1_ejemplo1": "“Crea un incidente de severidad high.”",
+      "s1_ejemplo2": "“Reconoce el incidente PXXXX.”",
+      "s1_ejemplo3": "“¿Quién está on-call ahora?”",
+      "s1_operaciones_soportadas": "Operaciones soportadas:",
+      "s1_tabla_th_operacion": "Operación",
+      "s1_tabla_th_que_hace": "Qué hace",
+      "s1_callout_titulo": "Importante",
+      "s1_callout_texto": "La API REST exige header <code>From</code> con el email del usuario que actúa.",
+      "s2_h2": "2. Prerrequisitos",
+      "s3_h2": "3. Configuración en el fabricante (paso a paso)",
+      "s3_callout_info_titulo": "Antes de empezar",
+      "s3_callout_info_texto": "User API Token con scopes de incidents y oncalls.",
+      "s4_h2": "4. Permisos requeridos",
+      "s4_intro": "El token debe poder:",
+      "s4_tabla_th_scope": "Permiso / rol / scope",
+      "s4_tabla_th_uso": "Para qué lo usa el conector",
+      "s5_h2": "5. Configuración en Ruvic",
+      "s5_intro": "Entra a <strong>Settings → Conectores</strong>, busca la tarjeta <strong>PagerDuty</strong> y pulsa <strong>Configurar</strong>. Diligencia el formulario:",
+      "s5_tabla_th_campo": "Campo del formulario",
+      "s5_tabla_th_valor": "Valor",
+      "s5_guarda_texto": "Guarda y pulsa",
+      "s5_boton_probar": "Probar conexión",
+      "s6_h2": "6. Verificación",
+      "s6_paso1_titulo": "Prueba de conexión exitosa.",
+      "s6_paso1_texto": "Probar conexión llama a GET /users/me (o abilities) con el token.",
+      "s6_paso2_titulo": "Prueba mínima con el agente.",
+      "s6_paso2_texto1": "Abre una conversación nueva y pide:",
+      "s6_paso2_cita": "\"¿Quién está on-call en PagerDuty ahora?\"",
+      "s6_paso2_texto2": "Confirma el resultado en la consola del fabricante.",
+      "s7_h2": "7. Solución de problemas",
+      "s7_tabla_th_sintoma": "Mensaje / síntoma",
+      "s7_tabla_th_causa": "Causa probable y solución",
+      "s8_h2": "8. Preguntas frecuentes y notas de seguridad",
+      "s8_pregunta1_titulo": "¿Dónde se guardan las credenciales?",
+      "s8_pregunta1_texto": "Como secretos cifrados en el almacén de la plataforma. La UI no vuelve a mostrar valores secretos; solo indica \"definido\".",
+      "s8_pregunta2_titulo": "Rotación de credenciales",
+      "s8_pregunta2_texto": "Recomendado cada 90 días: regenera el token/secreto en el fabricante, actualízalo en el formulario del conector y pulsa Probar conexión.",
+      "s8_pregunta3_titulo": "¿Qué hago si un secreto se compromete?",
+      "s8_pregunta3_paso1": "Revoca o regenera la credencial de inmediato en el fabricante.",
+      "s8_pregunta3_paso2": "Revisa auditoría / actividad reciente si está disponible.",
+      "s8_pregunta3_paso3": "Actualiza el nuevo valor en Settings → Conectores.",
+      "s8_callout_titulo": "Buenas prácticas",
+      "s8_callout_texto": "Principio de mínimo privilegio; no commits de secretos; no compartas tokens por canales inseguros.",
+      "s3_paso1_titulo": "Abre tu perfil.",
+      "s3_paso1_texto": "User icon → My Profile → User Settings.",
+      "s3_paso1_captura": "[ Captura paso 1 — reemplazar por assets/img/paso-1.png ]",
+      "s3_paso2_titulo": "Crea API Access Key.",
+      "s3_paso2_texto": "API Access → Create API User Token. Copia el token.",
+      "s3_paso2_captura": "[ Captura paso 2 — reemplazar por assets/img/paso-2.png ]",
+      "s3_paso3_titulo": "Anota el email From.",
+      "s3_paso3_texto": "El email del mismo usuario (header From).",
+      "s3_paso3_captura": "[ Captura paso 3 — reemplazar por assets/img/paso-3.png ]",
+      "s2_li1": "Cuenta PagerDuty",
+      "s2_li2": "Permiso para crear API tokens",
+      "s2_li3": "Email de usuario válido",
+      "s1_tabla_fila1_desc": "Crea un incidente",
+      "s1_tabla_fila2_desc": "Reconoce un incidente",
+      "s1_tabla_fila3_desc": "Resuelve un incidente",
+      "s1_tabla_fila4_desc": "Consulta quién está on-call",
+      "s5_campo1_valor": "User/API token (secreto)",
+      "s5_campo2_valor": "Email del usuario que actúa",
+      "s5_campo3_valor": "Opcional; https://api.pagerduty.com",
+      "s4_fila1_desc": "Crear/ack/resolve",
+      "s4_fila2_desc": "Consultar on-call",
+      "s7_fila1_sintoma": "401 Unauthorized",
+      "s7_fila1_causa": "Token inválido o revocado.",
+      "s7_fila2_sintoma": "403 Forbidden",
+      "s7_fila2_causa": "Token sin permisos de incidents/oncalls.",
+      "s7_fila3_sintoma": "400 Missing From",
+      "s7_fila3_causa": "from_email vacío o incorrecto."
+},
+    en: {
+      "header_h1": "PagerDuty Connector — Setup Guide",
+      "header_subtitle": "Connect PagerDuty to Ruvic Engine for incidents and on-call.",
+      "header_badge_category": "ITSM / Ticketing",
+      "toc_heading": "Contents",
+      "toc_que_es": "What is it and what is it for?",
+      "toc_prerrequisitos": "Prerequisites",
+      "toc_config_fabricante": "Vendor-side setup (step by step)",
+      "toc_permisos": "Required permissions",
+      "toc_config_ruvic": "Setup in Ruvic",
+      "toc_verificacion": "Verification",
+      "toc_solucion_problemas": "Troubleshooting",
+      "toc_faq_seguridad": "FAQ and security notes",
+      "s1_h2": "1. What is it and what is it for?",
+      "s1_intro": "The PagerDuty connector lets you create, acknowledge and resolve incidents, and query on-call schedules.",
+      "s1_ejemplo1": "“Create a high-severity incident.”",
+      "s1_ejemplo2": "“Acknowledge incident PXXXX.”",
+      "s1_ejemplo3": "“Who is on-call now?”",
+      "s1_operaciones_soportadas": "Supported operations:",
+      "s1_tabla_th_operacion": "Operation",
+      "s1_tabla_th_que_hace": "What it does",
+      "s1_callout_titulo": "Important",
+      "s1_callout_texto": "The REST API requires a <code>From</code> header with the acting user's email.",
+      "s2_h2": "2. Prerequisites",
+      "s3_h2": "3. Vendor-side setup (step by step)",
+      "s3_callout_info_titulo": "Before you start",
+      "s3_callout_info_texto": "User API Token with incidents and oncalls scopes.",
+      "s4_h2": "4. Required permissions",
+      "s4_intro": "The token must be able to:",
+      "s4_tabla_th_scope": "Permission / role / scope",
+      "s4_tabla_th_uso": "Why the connector needs it",
+      "s5_h2": "5. Setup in Ruvic",
+      "s5_intro": "Go to <strong>Settings → Connectors</strong>, find the <strong>PagerDuty</strong> card and click <strong>Configure</strong>. Fill in the form:",
+      "s5_tabla_th_campo": "Form field",
+      "s5_tabla_th_valor": "Value",
+      "s5_guarda_texto": "Save and click",
+      "s5_boton_probar": "Test connection",
+      "s6_h2": "6. Verification",
+      "s6_paso1_titulo": "Successful connection test.",
+      "s6_paso1_texto": "Test connection calls GET /users/me (or abilities) with the token.",
+      "s6_paso2_titulo": "Minimal test with the agent.",
+      "s6_paso2_texto1": "Open a new conversation and ask:",
+      "s6_paso2_cita": "\"Who is on-call in PagerDuty right now?\"",
+      "s6_paso2_texto2": "Confirm the result in the vendor console.",
+      "s7_h2": "7. Troubleshooting",
+      "s7_tabla_th_sintoma": "Message / symptom",
+      "s7_tabla_th_causa": "Likely cause and fix",
+      "s8_h2": "8. FAQ and security notes",
+      "s8_pregunta1_titulo": "Where are credentials stored?",
+      "s8_pregunta1_texto": "As encrypted secrets in the platform store. The UI never shows secret values again; it only shows \"set\".",
+      "s8_pregunta2_titulo": "Credential rotation",
+      "s8_pregunta2_texto": "Recommended every 90 days: regenerate the token/secret at the vendor, update it in the connector form, and click Test connection.",
+      "s8_pregunta3_titulo": "What if a secret is compromised?",
+      "s8_pregunta3_paso1": "Revoke or regenerate the credential immediately at the vendor.",
+      "s8_pregunta3_paso2": "Review audit / recent activity if available.",
+      "s8_pregunta3_paso3": "Update the new value in Settings → Connectors.",
+      "s8_callout_titulo": "Best practices",
+      "s8_callout_texto": "Least privilege; never commit secrets; never share tokens over insecure channels.",
+      "s3_paso1_titulo": "Open your profile.",
+      "s3_paso1_texto": "User icon → My Profile → User Settings.",
+      "s3_paso1_captura": "[ Screenshot step 1 — replace with assets/img/paso-1.png ]",
+      "s3_paso2_titulo": "Create an API Access Key.",
+      "s3_paso2_texto": "API Access → Create API User Token. Copy the token.",
+      "s3_paso2_captura": "[ Screenshot step 2 — replace with assets/img/paso-2.png ]",
+      "s3_paso3_titulo": "Note the From email.",
+      "s3_paso3_texto": "That user's email (From header).",
+      "s3_paso3_captura": "[ Screenshot step 3 — replace with assets/img/paso-3.png ]",
+      "s2_li1": "PagerDuty account",
+      "s2_li2": "Rights to create API tokens",
+      "s2_li3": "Valid user email",
+      "s1_tabla_fila1_desc": "Create an incident",
+      "s1_tabla_fila2_desc": "Acknowledge an incident",
+      "s1_tabla_fila3_desc": "Resolve an incident",
+      "s1_tabla_fila4_desc": "Get who is on-call",
+      "s5_campo1_valor": "User/API token (secret)",
+      "s5_campo2_valor": "Acting user email",
+      "s5_campo3_valor": "Optional; https://api.pagerduty.com",
+      "s4_fila1_desc": "Create/ack/resolve",
+      "s4_fila2_desc": "Query on-call",
+      "s7_fila1_sintoma": "401 Unauthorized",
+      "s7_fila1_causa": "Invalid or revoked token.",
+      "s7_fila2_sintoma": "403 Forbidden",
+      "s7_fila2_causa": "Token missing incidents/oncalls permissions.",
+      "s7_fila3_sintoma": "400 Missing From",
+      "s7_fila3_causa": "Empty or wrong from_email."
+}
+  };
+</script>
+
+</body>
+</html>
+\n

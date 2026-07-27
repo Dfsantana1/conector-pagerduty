@@ -7,35 +7,37 @@ from dataclasses import dataclass
 
 
 ENV_PREFIX = "RUVIC_PAGERDUTY_"
-_REQUIRED = ['API_TOKEN', 'FROM_EMAIL']
+
+
+def _require(name: str) -> str:
+    val = (os.environ.get(name) or "").strip()
+    if not val:
+        raise ValueError(f"Falta la variable de entorno {name}")
+    return val
 
 
 @dataclass(frozen=True)
 class Config:
-    """Configuración del conector (todos los valores llegan como string)."""
-
-    values: dict[str, str]
-
-    def get(self, key: str, default: str | None = None) -> str | None:
-        return self.values.get(key.upper(), default)
+    api_token: str
+    from_email: str
+    api_base: str
 
     def require(self, key: str) -> str:
-        val = self.get(key)
+        """Compat: obtiene un campo por nombre UPPER o lower."""
+        attr = key.lower()
+        if not hasattr(self, attr):
+            raise ValueError(f"Campo desconocido: {key}")
+        val = getattr(self, attr)
         if val is None or not str(val).strip():
             raise ValueError(f"Falta la variable de entorno {ENV_PREFIX}{key.upper()}")
-        return val
+        return str(val)
 
 
 def load_config() -> Config:
     """Lee `{ENV_PREFIX}*` y valida campos obligatorios del manifest."""
-    values: dict[str, str] = {}
-    for env_name, env_val in os.environ.items():
-        if env_name.startswith(ENV_PREFIX) and env_val is not None:
-            values[env_name[len(ENV_PREFIX) :]] = env_val
-
-    missing = [f"{ENV_PREFIX}{k}" for k in _REQUIRED if not values.get(k, "").strip()]
-    if missing:
-        raise ValueError(
-            "Configuración incompleta. Faltan: " + ", ".join(missing)
-        )
-    return Config(values=values)
+    return Config(
+        api_token=_require("RUVIC_PAGERDUTY_API_TOKEN"),
+        from_email=_require("RUVIC_PAGERDUTY_FROM_EMAIL"),
+        api_base=(os.environ.get("RUVIC_PAGERDUTY_API_BASE", "https://api.pagerduty.com").strip() or "https://api.pagerduty.com"),
+    )
+\n

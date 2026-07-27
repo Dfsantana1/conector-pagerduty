@@ -1,4 +1,4 @@
-"""Logging helpers (sin filtrar secretos en handlers por defecto)."""
+"""Logging helpers."""
 
 from __future__ import annotations
 
@@ -15,3 +15,4 @@ def setup_logging(name: str = __name__, level: int = logging.INFO) -> logging.Lo
         logger.addHandler(handler)
     logger.setLevel(level)
     return logger
+\n

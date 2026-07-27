@@ -13,3 +13,4 @@ __all__ = [
     "NetworkError",
     "load_config",
 ]
+\n

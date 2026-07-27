@@ -1,8 +1,6 @@
 # Conector PagerDuty (CON-080)
 
-Gestión de incidentes y alertas on-call: crear, reconocer, resolver y consultar on-call.
-
-> Scaffold Ruvic listo para integrar en OpenHands. Implementa la API real en `lib/ruvic_pagerduty_connector/client.py` antes de producción.
+El conector PagerDuty permite crear, reconocer y resolver incidentes, y consultar escalaciones on-call.
 
 ## Instalación
 
@@ -11,44 +9,39 @@ python -m venv .venv && source .venv/bin/activate
 pip install -e ./lib
 ```
 
-O desde Git (cuando publiques el repo):
+Desde Git (ajusta la org):
 
 ```bash
 pip install git+https://github.com/YOUR_ORG/conector-pagerduty.git#subdirectory=lib
 ```
 
-## Variables de entorno (`RUVIC_PAGERDUTY_*`)
+## Permisos / prerrequisitos
 
-| Variable | Obligatoria | Descripción |
-|----------|-------------|-------------|
-| `RUVIC_PAGERDUTY_API_TOKEN` | Sí (secreto) | User/API token |
-| `RUVIC_PAGERDUTY_FROM_EMAIL` | Sí | Email del usuario que actúa |
-| `RUVIC_PAGERDUTY_API_BASE` | No | Default https://api.pagerduty.com |
+Ver `docs/index.html` sección 4. Resumen: El token debe poder:
 
-Cómo obtenerlas: ver el documento raíz `ENV_VARS_CONECTORES.md` en la carpeta `conectores/`.
+## Variables de entorno
+
+| Variable | Campo |
+|----------|-------|
+| `RUVIC_PAGERDUTY_API_TOKEN` | API Token |
+| `RUVIC_PAGERDUTY_FROM_EMAIL` | From email |
+| `RUVIC_PAGERDUTY_API_BASE` | API base |
 
 ## Prueba local
 
 ```bash
-# exporta las RUVIC_* necesarias, luego:
+# exporta las RUVIC_PAGERDUTY_* necesarias
 python test_connection.py
 ```
 
-## Estructura
+## Documentación portal
 
-```
-conector-pagerduty/
-├── lib/                    # paquete pip (ruvic-pagerduty-connector)
-├── manifest.json
-├── SKILL.md                # name: pagerduty
-├── test_connection.py
-├── docs/assets/icon.svg
-└── README.md
-```
+- Guía bilingüe: `docs/index.html` (abre en el navegador; estilos en `docs/assets/ruvic.css`)
+- Icono catálogo: `docs/assets/icon.svg`
+- Capturas: `docs/assets/img/` (reemplazar placeholders)
 
-## Notas de integración OpenHands
+## Limitaciones conocidas
 
-1. Publica el repo y apunta `library.install` en `manifest.json`.
-2. Añade la URL a `ruvic_config/connector-requirements.txt`.
-3. Corre `./run-dev-local.sh --sync` (o `sync_upstream` + `sync_in_repo`).
-4. Verifica en **Settings → Conectores**.
+- `library.install` en `manifest.json` usa `YOUR_ORG` hasta publicar el repo.
+- Algunos endpoints Fortinet varían por versión de firmware; valida en tu release.
+\n

@@ -1,48 +1,94 @@
 ---
 name: pagerduty
 description: >
-  Usa la librería ruvic_pagerduty_connector para gestión de incidentes y alertas on-call: crear, reconocer, resolver y consultar on-call.
+  Usa la librería ruvic_pagerduty_connector para El conector PagerDuty permite crear, reconocer y resolver incidentes, y consultar escalaciones on-call.
   Úsala cuando el usuario pida operaciones relacionadas con PagerDuty.
 triggers:
 - pagerduty
+- pagerduty
 - incident
-- on-call
-- alerta
-- itsm
+- incident
 ---
 
 # Conector PagerDuty (ruvic_pagerduty_connector)
 
-Librería Python scaffold del conector **CON-080**. Está pensada para instalarse con:
-
-```bash
-pip install git+https://github.com/YOUR_ORG/conector-pagerduty.git#subdirectory=lib
-```
+Librería Python para PagerDuty (CON-080). Está **preinstalada en el runtime** cuando el
+conector está configurado (si no, instálala con
+`pip install git+https://github.com/YOUR_ORG/conector-pagerduty.git#subdirectory=lib`).
 
 ## Regla crítica de credenciales
 
-El código generado **NUNCA hardcodea credenciales**. Siempre lee variables de entorno `RUVIC_PAGERDUTY_*`:
+El código generado **NUNCA hardcodea credenciales**. Siempre se leen de variables de entorno:
 
-| `RUVIC_PAGERDUTY_API_TOKEN` | Sí (secreto) | User/API token |
-| `RUVIC_PAGERDUTY_FROM_EMAIL` | Sí | Email del usuario que actúa |
-| `RUVIC_PAGERDUTY_API_BASE` | No | Default https://api.pagerduty.com |
+| Variable | Contenido |
+|----------|-----------|
+| `RUVIC_PAGERDUTY_API_TOKEN` | API Token |
+| `RUVIC_PAGERDUTY_FROM_EMAIL` | From email |
+| `RUVIC_PAGERDUTY_API_BASE` | API base |
 
-Si estas variables NO existen, el conector no está configurado: no generes código que lo use; indica al usuario que lo configure en **Settings → Conectores**.
+Si estas variables NO existen, el conector no está configurado: no generes código que lo use;
+indica al usuario que lo configure en **Settings → Conectores**.
 
-## Operaciones previstas
+El código generado **NUNCA** usa nombres con segmento de alias (`_DEFAULT_`, `_TEST_`, etc.)
+salvo que aparezcan en la sección autogenerada al final de este skill.
 
-`incident.create`, `incident.acknowledge`, `incident.resolve`, `oncall.get`
-
-## Ejemplo mínimo
+## Conexión (siempre igual)
 
 ```python
 from ruvic_pagerduty_connector import Client
 
-client = Client()  # lee env vars RUVIC_PAGERDUTY_*
-print(client.ping())  # health / auth check
+client = Client()  # lee RUVIC_PAGERDUTY_* del entorno automáticamente
+print(client.ping())
 ```
 
-## Notas
+## Capacidad 1 — Crear incidente
 
-- Scaffold inicial: implementa `client.py` contra la API real antes de producción.
-- El `name` del frontmatter debe ser `pagerduty` (guiones), no el id `pagerduty`.
+```python
+from ruvic_pagerduty_connector import Client
+
+client = Client()
+inc = client.incident_create(
+    title="API latencia alta",
+    service_id="PXXXXXX",
+    urgency="high",
+    body="p95 > 2s durante 10m",
+)
+print(inc["incident"]["id"])
+```
+
+## Capacidad 2 — Reconocer / resolver
+
+```python
+client.incident_acknowledge("PXXXXXX")
+client.incident_resolve("PXXXXXX")
+```
+
+## Capacidad 3 — On-call
+
+```python
+oncalls = client.oncall_get()
+print(oncalls)
+```
+
+## Manejo de errores
+
+```python
+from ruvic_pagerduty_connector import AuthError, DataError, NetworkError
+
+try:
+    client.ping()
+except AuthError:
+    print("Credenciales inválidas — revisa la configuración del conector")
+except NetworkError:
+    print("No se pudo alcanzar el servicio — revisa host/red/firewall")
+except DataError as e:
+    print(f"Error de datos: {e}")
+```
+
+## Buenas prácticas al generar código
+
+1. Lee credenciales SOLO vía el constructor de `Client` (env vars `RUVIC_PAGERDUTY_*`).
+2. Nunca imprimas secretos (tokens, JSON de SA, client secrets) en logs ni en la salida.
+3. Usa límites razonables en listados/búsquedas.
+4. Menciona en el comando las variables `RUVIC_PAGERDUTY_*` si el sandbox las inyecta por mención.
+\n
