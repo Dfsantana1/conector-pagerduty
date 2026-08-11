@@ -12,7 +12,7 @@ pip install -e ./lib
 Desde Git (ajusta la org):
 
 ```bash
-pip install git+https://github.com/YOUR_ORG/conector-pagerduty.git#subdirectory=lib
+pip install git+https://github.com/Dfsantana1/conector-pagerduty.git#subdirectory=lib
 ```
 
 ## Permisos / prerrequisitos
@@ -42,5 +42,5 @@ python test_connection.py
 
 ## Limitaciones conocidas
 
-- `library.install` en `manifest.json` usa `YOUR_ORG` hasta publicar el repo.
+- `library.install` en `manifest.json` usa `Dfsantana1` hasta publicar el repo.
 - Algunos endpoints Fortinet varían por versión de firmware; valida en tu release.
